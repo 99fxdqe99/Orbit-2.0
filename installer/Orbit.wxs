@@ -1,1 +1,36 @@
-init
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+<Product Id="*" UpgradeCode="3F094009-C7F7-4968-A78E-9A74E8E1C493" Name="星轨 2.0 预发布版" Language="2052" Codepage="936" Version="2.0.0" Manufacturer="LIDE">
+<Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" SummaryCodepage="936"/>
+<MajorUpgrade DowngradeErrorMessage="已安装更新版本。"/>
+<MediaTemplate EmbedCab="yes"/>
+<Icon Id="Orbit.ico" SourceFile="src\Relay.ico"/>
+<Property Id="ARPPRODUCTICON" Value="Orbit.ico"/>
+<Directory Id="TARGETDIR" Name="SourceDir">
+<Directory Id="LocalAppDataFolder"><Directory Id="LIDE" Name="LIDE"><Directory Id="INSTALLDIR" Name="Orbit">
+<Component Id="Main" Guid="17A61E5E-E8C7-4CE5-9F08-28BD7B654935">
+<File Id="Program" Source="release\星轨 2.0 预发布版.exe" />
+<File Id="Doc" Source="docs\使用说明.txt"/>
+<File Id="MIT" Source="LICENSE" />
+<File Id="Lic" Source="src\QRCoder-LICENSE.txt"/>
+<RegistryValue Root="HKCU" Key="Software\LIDE\Orbit" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
+<RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="Orbit2"/>
+<RemoveFolder Id="RmApp" On="uninstall"/>
+<RemoveFolder Id="RmParent" Directory="LIDE" On="uninstall"/>
+</Component>
+</Directory></Directory></Directory>
+<Directory Id="ProgramMenuFolder"><Component Id="Menu" Guid="02654E23-312F-493E-862E-151A34DA63A5">
+<Shortcut Id="StartOrbit" Name="星轨 2.0" Target="[#Program]" WorkingDirectory="INSTALLDIR" Icon="Orbit.ico"/>
+<RegistryValue Root="HKCU" Key="Software\LIDE\Orbit" Name="Shortcut" Type="integer" Value="1" KeyPath="yes"/>
+</Component></Directory>
+<Directory Id="DesktopFolder"><Component Id="Desktop" Guid="8E4A6F12-9C3B-4B71-A21D-5F08E3C92A41">
+<Shortcut Id="DesktopOrbit" Name="星轨 2.0" Target="[#Program]" WorkingDirectory="INSTALLDIR" Icon="Orbit.ico"/>
+<RegistryValue Root="HKCU" Key="Software\LIDE\Orbit" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes"/>
+</Component></Directory>
+</Directory>
+<Feature Id="Complete" Title="星轨" Level="1"><ComponentRef Id="Main"/><ComponentRef Id="Menu"/><ComponentRef Id="Desktop"/></Feature>
+<Property Id="WIXUI_INSTALLDIR" Value="INSTALLDIR"/>
+<UI><UIRef Id="WixUI_InstallDir"/>
+<Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg" Order="9">NOT Installed</Publish>
+<Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="9">1</Publish></UI>
+</Product></Wix>
